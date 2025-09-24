@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Checklist de Auditoria S.O.L. (5S) - Grupo Triunfante</title>
+    <title>Checklist de Auditoria SOL (5S) - Grupo Triunfante</title>
     <style>
         body { font-family: Arial, sans-serif; background-color: #f4f4f4; color: #333; line-height: 1.6; margin: 0; padding: 20px; }
         .container { max-width: 900px; margin: auto; background: #fff; padding: 20px 30px; border-radius: 8px; box-shadow: 0 0 15px rgba(0,0,0,0.1); }
@@ -11,11 +11,11 @@
         fieldset { border: 1px solid #ddd; border-radius: 5px; padding: 15px; margin-bottom: 20px; }
         legend { font-weight: bold; color: #555; padding: 0 10px; }
         label { display: block; margin-bottom: 5px; font-weight: bold; }
-        input[type="text"], input[type="date"], select, textarea { width: 100%; padding: 8px; margin-bottom: 10px; border-radius: 4px; border: 1px solid #ccc; box-sizing: border-box; }
+        input[type="text"], input[type="date"], select, textarea, input[type="file"] { width: 100%; padding: 8px; margin-bottom: 10px; border-radius: 4px; border: 1px solid #ccc; box-sizing: border-box; }
         details { border: 1px solid #ddd; border-radius: 5px; margin-bottom: 10px; }
         summary { font-weight: bold; background-color: #f7f7f7; padding: 10px; cursor: pointer; outline: none; border-radius: 5px; }
         table { width: 100%; border-collapse: collapse; }
-        th, td { padding: 10px; border: 1px solid #ddd; text-align: left; vertical-align: middle; }
+        th, td { padding: 8px; border: 1px solid #ddd; text-align: left; vertical-align: middle; }
         th { background-color: #e9e9e9; }
         .score-options { display: flex; justify-content: space-around; align-items: center; min-width: 150px; }
         input[type="submit"] { background-color: #c00; color: white; padding: 12px 20px; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; width: 100%; }
@@ -23,160 +23,122 @@
         input[type="submit"]:disabled { background-color: #999; }
         #score-display { font-size: 1.5em; font-weight: bold; }
         input[readonly] { background-color: #eee; cursor: not-allowed; }
-        
-        /* NOVO ESTILO PARA A MENSAGEM DE SUCESSO */
-        #success-message {
-            text-align: center;
-            padding: 40px;
-            border: 2px dashed #28a745;
-            border-radius: 8px;
-            background-color: #f0fff4;
-            display: none; /* Inicia oculto */
-        }
-        #success-message h2 {
-            color: #28a745;
-        }
-        .new-audit-button {
-            background-color: #28a745;
-            color: white;
-            padding: 10px 15px;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 16px;
-            margin-top: 20px;
-        }
+        #success-message { text-align: center; padding: 40px; border: 2px dashed #28a745; border-radius: 8px; background-color: #f0fff4; display: none; }
+        #success-message h2 { color: #28a745; }
+        .new-audit-button { background-color: #28a745; color: white; padding: 10px 15px; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; margin-top: 20px;}
+        .evidence-upload { display: none; margin-top: 10px; }
     </style>
 </head>
 <body>
 
     <div class="container">
-        
         <div id="audit-form-container">
             <h1>Checklist de Auditoria do Programa S.O.L. (5S)</h1>
-            
-            <form id="audit-form" method="POST">
+            <form id="audit-form">
                 
                 <fieldset>
                     <legend>Cabeçalho da Auditoria</legend>
                     <label for="data_auditoria">Data da Auditoria:</label>
                     <input type="date" id="data_auditoria" name="data_auditoria" required>
-    
                     <label for="unidade_auditada">Unidade Auditada:</label>
                     <select id="unidade_auditada" name="unidade_auditada" required>
-                        <option value="">Selecione a Unidade</option>
-                        <option value="API">API</option>
-                        <option value="CTD">CTD</option>
-                        <option value="MCD/TCG">MCD/TCG</option>
-                        <option value="TBL">TBL</option>
-                        <option value="TCA">TCA</option>
-                        <option value="TBA/TPA">TBA/TPA</option>
-                        <option value="TBE">TBE</option>
-                        <option value="TPH">TPH</option>
-                        <option value="TSJ">TSJ</option>
+                        <option value="">Selecione a Unidade</option><option value="API">API</option><option value="CTD">CTD</option><option value="MCD/TCG">MCD/TCG</option><option value="TBL">TBL</option><option value="TCA">TCA</option><option value="TBA/TPA">TBA/TPA</option><option value="TBE">TBE</option><option value="TPH">TPH</option><option value="TSJ">TSJ</option>
                     </select>
-    
                     <label for="setor_auditado">Setor Auditado:</label>
                     <select id="setor_auditado" name="setor_auditado" required onchange="populateAreas()">
-                        <option value="">Selecione o Setor</option>
-                        <option value="ADM">Setor ADM</option>
-                        <option value="Logistico">Setor Logístico</option>
+                        <option value="">Selecione o Setor</option><option value="ADM">Setor ADM</option><option value="Logistico">Setor Logístico</option>
                     </select>
-    
                     <label for="area_auditada">Área Específica Auditada:</label>
-                    <select id="area_auditada" name="area_auditada" required>
-                        <option value="">Selecione primeiro o Setor</option>
-                    </select>
-    
+                    <select id="area_auditada" name="area_auditada" required><option value="">Selecione primeiro o Setor</option></select>
                     <label for="auditor_lider">Auditor(es):</label>
                     <input type="text" id="auditor_lider" name="auditor_lider" required>
                 </fieldset>
-    
+
                 <details open>
                     <summary>1º S - Seiri - Senso de Utilização</summary>
                     <table>
-                        <tr><th>Critério de Avaliação</th><th>Pontuação (1-5)</th><th>Comentários / Plano de Ação</th></tr>
-                        <tr><td><b>1.1</b> - Existem materiais ou documentos sem uso no ambiente de trabalho, incluindo mesas e gavetas?</td><td class="score-options"><input type="radio" name="score[1.1]" value="1" required>1 <input type="radio" name="score[1.1]" value="2">2 <input type="radio" name="score[1.1]" value="3">3 <input type="radio" name="score[1.1]" value="4">4 <input type="radio" name="score[1.1]" value="5">5</td><td><textarea name="comments[1.1]" rows="2"></textarea></td></tr>
-                        <tr><td><b>1.2</b> - Existem materiais ou documentos sem uso nos armários?</td><td class="score-options"><input type="radio" name="score[1.2]" value="1" required>1 <input type="radio" name="score[1.2]" value="2">2 <input type="radio" name="score[1.2]" value="3">3 <input type="radio" name="score[1.2]" value="4">4 <input type="radio" name="score[1.2]" value="5">5</td><td><textarea name="comments[1.2]" rows="2"></textarea></td></tr>
-                        <tr><td><b>1.3</b> - Existem materiais, caixas, matéria-prima ou produto acabado em excesso?</td><td class="score-options"><input type="radio" name="score[1.3]" value="1" required>1 <input type="radio" name="score[1.3]" value="2">2 <input type="radio" name="score[1.3]" value="3">3 <input type="radio" name="score[1.3]" value="4">4 <input type="radio" name="score[1.3]" value="5">5</td><td><textarea name="comments[1.3]" rows="2"></textarea></td></tr>
-                        <tr><td><b>1.4</b> - Percebe-se improvisações no ambiente de trabalho?</td><td class="score-options"><input type="radio" name="score[1.4]" value="1" required>1 <input type="radio" name="score[1.4]" value="2">2 <input type="radio" name="score[1.4]" value="3">3 <input type="radio" name="score[1.4]" value="4">4 <input type="radio" name="score[1.4]" value="5">5</td><td><textarea name="comments[1.4]" rows="2"></textarea></td></tr>
-                        <tr><td><b>1.5</b> - Existe falta de materiais, ferramentas e recursos no local avaliado ou que ainda não foi reposto?</td><td class="score-options"><input type="radio" name="score[1.5]" value="1" required>1 <input type="radio" name="score[1.5]" value="2">2 <input type="radio" name="score[1.5]" value="3">3 <input type="radio" name="score[1.5]" value="4">4 <input type="radio" name="score[1.5]" value="5">5</td><td><textarea name="comments[1.5]" rows="2"></textarea></td></tr>
-                        <tr><td><b>1.6</b> - Existe algum risco não controlado à segurança, qualidade ou produtividade devido a algum recurso ou ambiente inadequado?</td><td class="score-options"><input type="radio" name="score[1.6]" value="1" required>1 <input type="radio" name="score[1.6]" value="2">2 <input type="radio" name="score[1.6]" value="3">3 <input type="radio" name="score[1.6]" value="4">4 <input type="radio" name="score[1.6]" value="5">5</td><td><textarea name="comments[1.6]" rows="2"></textarea></td></tr>
-                        <tr><td><b>1.7</b> - Existem fontes de desperdícios ocorrendo com: Água, energia, papel e outros materiais?</td><td class="score-options"><input type="radio" name="score[1.7]" value="1" required>1 <input type="radio" name="score[1.7]" value="2">2 <input type="radio" name="score[1.7]" value="3">3 <input type="radio" name="score[1.7]" value="4">4 <input type="radio" name="score[1.7]" value="5">5</td><td><textarea name="comments[1.7]" rows="2"></textarea></td></tr>
-                        <tr><td><b>1.8</b> - Existe algum recurso com problemas de conservação?</td><td class="score-options"><input type="radio" name="score[1.8]" value="1" required>1 <input type="radio" name="score[1.8]" value="2">2 <input type="radio" name="score[1.8]" value="3">3 <input type="radio" name="score[1.8]" value="4">4 <input type="radio" name="score[1.8]" value="5">5</td><td><textarea name="comments[1.8]" rows="2"></textarea></td></tr>
-                        <tr><td><b>1.9</b> - Ainda não foi tomada providência para algum problema de conservação verificado anteriormente?</td><td class="score-options"><input type="radio" name="score[1.9]" value="1" required>1 <input type="radio" name="score[1.9]" value="2">2 <input type="radio" name="score[1.9]" value="3">3 <input type="radio" name="score[1.9]" value="4">4 <input type="radio" name="score[1.9]" value="5">5</td><td><textarea name="comments[1.9]" rows="2"></textarea></td></tr>
-                        <tr><td><b>1.10</b> - Extintores estão com datas de revisão em dia?</td><td class="score-options"><input type="radio" name="score[1.10]" value="1" required>1 <input type="radio" name="score[1.10]" value="2">2 <input type="radio" name="score[1.10]" value="3">3 <input type="radio" name="score[1.10]" value="4">4 <input type="radio" name="score[1.10]" value="5">5</td><td><textarea name="comments[1.10]" rows="2"></textarea></td></tr>
-                </table>
+                        <tr><th>Critério de Avaliação</th><th>Pontuação (1-5)</th><th>Comentários / Plano de Ação e Evidência</th></tr>
+                        <tr><td><b>1.1</b> - Existem materiais ou documentos sem uso no ambiente de trabalho, incluindo mesas e gavetas?</td><td class="score-options" data-id="1.1"><input type="radio" name="score[1.1]" value="1" required>1 <input type="radio" name="score[1.1]" value="2">2 <input type="radio" name="score[1.1]" value="3">3 <input type="radio" name="score[1.1]" value="4">4 <input type="radio" name="score[1.1]" value="5">5</td><td><textarea name="comments[1.1]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-1.1"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[1.1]" accept="image/*"></div></td></tr>
+                        <tr><td><b>1.2</b> - Existem materiais ou documentos sem uso nos armários?</td><td class="score-options" data-id="1.2"><input type="radio" name="score[1.2]" value="1" required>1 <input type="radio" name="score[1.2]" value="2">2 <input type="radio" name="score[1.2]" value="3">3 <input type="radio" name="score[1.2]" value="4">4 <input type="radio" name="score[1.2]" value="5">5</td><td><textarea name="comments[1.2]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-1.2"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[1.2]" accept="image/*"></div></td></tr>
+                        <tr><td><b>1.3</b> - Existem materiais, caixas, matéria-prima ou produto acabado em excesso?</td><td class="score-options" data-id="1.3"><input type="radio" name="score[1.3]" value="1" required>1 <input type="radio" name="score[1.3]" value="2">2 <input type="radio" name="score[1.3]" value="3">3 <input type="radio" name="score[1.3]" value="4">4 <input type="radio" name="score[1.3]" value="5">5</td><td><textarea name="comments[1.3]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-1.3"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[1.3]" accept="image/*"></div></td></tr>
+                        <tr><td><b>1.4</b> - Percebe-se improvisações no ambiente de trabalho?</td><td class="score-options" data-id="1.4"><input type="radio" name="score[1.4]" value="1" required>1 <input type="radio" name="score[1.4]" value="2">2 <input type="radio" name="score[1.4]" value="3">3 <input type="radio" name="score[1.4]" value="4">4 <input type="radio" name="score[1.4]" value="5">5</td><td><textarea name="comments[1.4]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-1.4"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[1.4]" accept="image/*"></div></td></tr>
+                        <tr><td><b>1.5</b> - Existe falta de materiais, ferramentas e recursos no local avaliado ou que ainda não foi reposto?</td><td class="score-options" data-id="1.5"><input type="radio" name="score[1.5]" value="1" required>1 <input type="radio" name="score[1.5]" value="2">2 <input type="radio" name="score[1.5]" value="3">3 <input type="radio" name="score[1.5]" value="4">4 <input type="radio" name="score[1.5]" value="5">5</td><td><textarea name="comments[1.5]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-1.5"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[1.5]" accept="image/*"></div></td></tr>
+                        <tr><td><b>1.6</b> - Existe algum risco não controlado à segurança, qualidade ou produtividade devido a algum recurso ou ambiente inadequado?</td><td class="score-options" data-id="1.6"><input type="radio" name="score[1.6]" value="1" required>1 <input type="radio" name="score[1.6]" value="2">2 <input type="radio" name="score[1.6]" value="3">3 <input type="radio" name="score[1.6]" value="4">4 <input type="radio" name="score[1.6]" value="5">5</td><td><textarea name="comments[1.6]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-1.6"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[1.6]" accept="image/*"></div></td></tr>
+                        <tr><td><b>1.7</b> - Existem fontes de desperdícios ocorrendo com: Água, energia, papel e outros materiais?</td><td class="score-options" data-id="1.7"><input type="radio" name="score[1.7]" value="1" required>1 <input type="radio" name="score[1.7]" value="2">2 <input type="radio" name="score[1.7]" value="3">3 <input type="radio" name="score[1.7]" value="4">4 <input type="radio" name="score[1.7]" value="5">5</td><td><textarea name="comments[1.7]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-1.7"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[1.7]" accept="image/*"></div></td></tr>
+                        <tr><td><b>1.8</b> - Existe algum recurso com problemas de conservação?</td><td class="score-options" data-id="1.8"><input type="radio" name="score[1.8]" value="1" required>1 <input type="radio" name="score[1.8]" value="2">2 <input type="radio" name="score[1.8]" value="3">3 <input type="radio" name="score[1.8]" value="4">4 <input type="radio" name="score[1.8]" value="5">5</td><td><textarea name="comments[1.8]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-1.8"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[1.8]" accept="image/*"></div></td></tr>
+                        <tr><td><b>1.9</b> - Ainda não foi tomada providência para algum problema de conservação verificado anteriormente?</td><td class="score-options" data-id="1.9"><input type="radio" name="score[1.9]" value="1" required>1 <input type="radio" name="score[1.9]" value="2">2 <input type="radio" name="score[1.9]" value="3">3 <input type="radio" name="score[1.9]" value="4">4 <input type="radio" name="score[1.9]" value="5">5</td><td><textarea name="comments[1.9]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-1.9"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[1.9]" accept="image/*"></div></td></tr>
+                        <tr><td><b>1.10</b> - Extintores estão com datas de revisão em dia?</td><td class="score-options" data-id="1.10"><input type="radio" name="score[1.10]" value="1" required>1 <input type="radio" name="score[1.10]" value="2">2 <input type="radio" name="score[1.10]" value="3">3 <input type="radio" name="score[1.10]" value="4">4 <input type="radio" name="score[1.10]" value="5">5</td><td><textarea name="comments[1.10]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-1.10"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[1.10]" accept="image/*"></div></td></tr>
+                    </table>
                 </details>
-    
+
                 <details>
                     <summary>2º S - Seiton - Senso de Organização</summary>
                     <table>
-                        <tr><th>Critério de Avaliação</th><th>Pontuação (1-5)</th><th>Comentários / Plano de Ação</th></tr>
-                        <tr><td><b>2.1</b> - Existe um lugar pra cada coisa (Existem recursos sem local definido)?</td><td class="score-options"><input type="radio" name="score[2.1]" value="1" required>1 <input type="radio" name="score[2.1]" value="2">2 <input type="radio" name="score[2.1]" value="3">3 <input type="radio" name="score[2.1]" value="4">4 <input type="radio" name="score[2.1]" value="5">5</td><td><textarea name="comments[2.1]" rows="2"></textarea></td></tr>
-                        <tr><td><b>2.2</b> - Cada coisa em seu lugar (Algum recurso armazenado em local errado)?</td><td class="score-options"><input type="radio" name="score[2.2]" value="1" required>1 <input type="radio" name="score[2.2]" value="2">2 <input type="radio" name="score[2.2]" value="3">3 <input type="radio" name="score[2.2]" value="4">4 <input type="radio" name="score[2.2]" value="5">5</td><td><textarea name="comments[2.2]" rows="2"></textarea></td></tr>
-                        <tr><td><b>2.3</b> - Existem locais sem identificação?</td><td class="score-options"><input type="radio" name="score[2.3]" value="1" required>1 <input type="radio" name="score[2.3]" value="2">2 <input type="radio" name="score[2.3]" value="3">3 <input type="radio" name="score[2.3]" value="4">4 <input type="radio" name="score[2.3]" value="5">5</td><td><textarea name="comments[2.3]" rows="2"></textarea></td></tr>
-                        <tr><td><b>2.4</b> - É percebido falta de comunicação visual para sinalização de segurança, áreas etc.?</td><td class="score-options"><input type="radio" name="score[2.4]" value="1" required>1 <input type="radio" name="score[2.4]" value="2">2 <input type="radio" name="score[2.4]" value="3">3 <input type="radio" name="score[2.4]" value="4">4 <input type="radio" name="score[2.4]" value="5">5</td><td><textarea name="comments[2.4]" rows="2"></textarea></td></tr>
-                        <tr><td><b>2.5</b> - Existem materiais misturados no setor?</td><td class="score-options"><input type="radio" name="score[2.5]" value="1" required>1 <input type="radio" name="score[2.5]" value="2">2 <input type="radio" name="score[2.5]" value="3">3 <input type="radio" name="score[2.5]" value="4">4 <input type="radio" name="score[2.5]" value="5">5</td><td><textarea name="comments[2.5]" rows="2"></textarea></td></tr>
-                        <tr><td><b>2.6</b> - Materiais empilhados incorretamente?</td><td class="score-options"><input type="radio" name="score[2.6]" value="1" required>1 <input type="radio" name="score[2.6]" value="2">2 <input type="radio" name="score[2.6]" value="3">3 <input type="radio" name="score[2.6]" value="4">4 <input type="radio" name="score[2.6]" value="5">5</td><td><textarea name="comments[2.6]" rows="2"></textarea></td></tr>
-                        <tr><td><b>2.7</b> - Existem materiais de uso em locais de difícil acesso?</td><td class="score-options"><input type="radio" name="score[2.7]" value="1" required>1 <input type="radio" name="score[2.7]" value="2">2 <input type="radio" name="score[2.7]" value="3">3 <input type="radio" name="score[2.7]" value="4">4 <input type="radio" name="score[2.7]" value="5">5</td><td><textarea name="comments[2.7]" rows="2"></textarea></td></tr>
-                        <tr><td><b>2.8</b> - Percebe-se improvisações no ambiente de trabalho?</td><td class="score-options"><input type="radio" name="score[2.8]" value="1" required>1 <input type="radio" name="score[2.8]" value="2">2 <input type="radio" name="score[2.8]" value="3">3 <input type="radio" name="score[2.8]" value="4">4 <input type="radio" name="score[2.8]" value="5">5</td><td><textarea name="comments[2.8]" rows="2"></textarea></td></tr>
-                        <tr><td><b>2.9</b> - Extintores estão desobstruídos?</td><td class="score-options"><input type="radio" name="score[2.9]" value="1" required>1 <input type="radio" name="score[2.9]" value="2">2 <input type="radio" name="score[2.9]" value="3">3 <input type="radio" name="score[2.9]" value="4">4 <input type="radio" name="score[2.9]" value="5">5</td><td><textarea name="comments[2.9]" rows="2"></textarea></td></tr>
-                        <tr><td><b>2.10</b> - Mesas e bancadas estão organizadas?</td><td class="score-options"><input type="radio" name="score[2.10]" value="1" required>1 <input type="radio" name="score[2.10]" value="2">2 <input type="radio" name="score[2.10]" value="3">3 <input type="radio" name="score[2.10]" value="4">4 <input type="radio" name="score[2.10]" value="5">5</td><td><textarea name="comments[2.10]" rows="2"></textarea></td></tr>
-                </table>
+                        <tr><th>Critério de Avaliação</th><th>Pontuação (1-5)</th><th>Comentários / Plano de Ação e Evidência</th></tr>
+                        <tr><td><b>2.1</b> - Existe um lugar pra cada coisa (Existem recursos sem local definido)?</td><td class="score-options" data-id="2.1"><input type="radio" name="score[2.1]" value="1" required>1 <input type="radio" name="score[2.1]" value="2">2 <input type="radio" name="score[2.1]" value="3">3 <input type="radio" name="score[2.1]" value="4">4 <input type="radio" name="score[2.1]" value="5">5</td><td><textarea name="comments[2.1]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-2.1"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[2.1]" accept="image/*"></div></td></tr>
+                        <tr><td><b>2.2</b> - Cada coisa em seu lugar (Algum recurso armazenado em local errado)?</td><td class="score-options" data-id="2.2"><input type="radio" name="score[2.2]" value="1" required>1 <input type="radio" name="score[2.2]" value="2">2 <input type="radio" name="score[2.2]" value="3">3 <input type="radio" name="score[2.2]" value="4">4 <input type="radio" name="score[2.2]" value="5">5</td><td><textarea name="comments[2.2]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-2.2"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[2.2]" accept="image/*"></div></td></tr>
+                        <tr><td><b>2.3</b> - Existem locais sem identificação?</td><td class="score-options" data-id="2.3"><input type="radio" name="score[2.3]" value="1" required>1 <input type="radio" name="score[2.3]" value="2">2 <input type="radio" name="score[2.3]" value="3">3 <input type="radio" name="score[2.3]" value="4">4 <input type="radio" name="score[2.3]" value="5">5</td><td><textarea name="comments[2.3]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-2.3"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[2.3]" accept="image/*"></div></td></tr>
+                        <tr><td><b>2.4</b> - É percebido falta de comunicação visual para sinalização de segurança, áreas etc.?</td><td class="score-options" data-id="2.4"><input type="radio" name="score[2.4]" value="1" required>1 <input type="radio" name="score[2.4]" value="2">2 <input type="radio" name="score[2.4]" value="3">3 <input type="radio" name="score[2.4]" value="4">4 <input type="radio" name="score[2.4]" value="5">5</td><td><textarea name="comments[2.4]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-2.4"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[2.4]" accept="image/*"></div></td></tr>
+                        <tr><td><b>2.5</b> - Existem materiais misturados no setor?</td><td class="score-options" data-id="2.5"><input type="radio" name="score[2.5]" value="1" required>1 <input type="radio" name="score[2.5]" value="2">2 <input type="radio" name="score[2.5]" value="3">3 <input type="radio" name="score[2.5]" value="4">4 <input type="radio" name="score[2.5]" value="5">5</td><td><textarea name="comments[2.5]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-2.5"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[2.5]" accept="image/*"></div></td></tr>
+                        <tr><td><b>2.6</b> - Materiais empilhados incorretamente?</td><td class="score-options" data-id="2.6"><input type="radio" name="score[2.6]" value="1" required>1 <input type="radio" name="score[2.6]" value="2">2 <input type="radio" name="score[2.6]" value="3">3 <input type="radio" name="score[2.6]" value="4">4 <input type="radio" name="score[2.6]" value="5">5</td><td><textarea name="comments[2.6]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-2.6"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[2.6]" accept="image/*"></div></td></tr>
+                        <tr><td><b>2.7</b> - Existem materiais de uso em locais de difícil acesso?</td><td class="score-options" data-id="2.7"><input type="radio" name="score[2.7]" value="1" required>1 <input type="radio" name="score[2.7]" value="2">2 <input type="radio" name="score[2.7]" value="3">3 <input type="radio" name="score[2.7]" value="4">4 <input type="radio" name="score[2.7]" value="5">5</td><td><textarea name="comments[2.7]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-2.7"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[2.7]" accept="image/*"></div></td></tr>
+                        <tr><td><b>2.8</b> - Percebe-se improvisações no ambiente de trabalho?</td><td class="score-options" data-id="2.8"><input type="radio" name="score[2.8]" value="1" required>1 <input type="radio" name="score[2.8]" value="2">2 <input type="radio" name="score[2.8]" value="3">3 <input type="radio" name="score[2.8]" value="4">4 <input type="radio" name="score[2.8]" value="5">5</td><td><textarea name="comments[2.8]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-2.8"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[2.8]" accept="image/*"></div></td></tr>
+                        <tr><td><b>2.9</b> - Extintores estão desobstruídos?</td><td class="score-options" data-id="2.9"><input type="radio" name="score[2.9]" value="1" required>1 <input type="radio" name="score[2.9]" value="2">2 <input type="radio" name="score[2.9]" value="3">3 <input type="radio" name="score[2.9]" value="4">4 <input type="radio" name="score[2.9]" value="5">5</td><td><textarea name="comments[2.9]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-2.9"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[2.9]" accept="image/*"></div></td></tr>
+                        <tr><td><b>2.10</b> - Mesas e bancadas estão organizadas?</td><td class="score-options" data-id="2.10"><input type="radio" name="score[2.10]" value="1" required>1 <input type="radio" name="score[2.10]" value="2">2 <input type="radio" name="score[2.10]" value="3">3 <input type="radio" name="score[2.10]" value="4">4 <input type="radio" name="score[2.10]" value="5">5</td><td><textarea name="comments[2.10]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-2.10"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[2.10]" accept="image/*"></div></td></tr>
+                    </table>
                 </details>
-    
+
                 <details>
                     <summary>3º S - Seiso - Senso de Limpeza</summary>
                     <table>
-                        <tr><th>Critério de Avaliação</th><th>Pontuação (1-5)</th><th>Comentários / Plano de Ação</th></tr>
-                        <tr><td><b>3.1</b> - Existe sujeira provocada pelas pessoas na área auditada?</td><td class="score-options"><input type="radio" name="score[3.1]" value="1" required>1 <input type="radio" name="score[3.1]" value="2">2 <input type="radio" name="score[3.1]" value="3">3 <input type="radio" name="score[3.1]" value="4">4 <input type="radio" name="score[3.1]" value="5">5</td><td><textarea name="comments[3.1]" rows="2"></textarea></td></tr>
-                        <tr><td><b>3.2</b> - Percebe-se fontes de sujeira no local?</td><td class="score-options"><input type="radio" name="score[3.2]" value="1" required>1 <input type="radio" name="score[3.2]" value="2">2 <input type="radio" name="score[3.2]" value="3">3 <input type="radio" name="score[3.2]" value="4">4 <input type="radio" name="score[3.2]" value="5">5</td><td><textarea name="comments[3.2]" rows="2"></textarea></td></tr>
-                        <tr><td><b>3.3</b> - Existem riscos à segurança e saúde devido à sujeira?</td><td class="score-options"><input type="radio" name="score[3.3]" value="1" required>1 <input type="radio" name="score[3.3]" value="2">2 <input type="radio" name="score[3.3]" value="3">3 <input type="radio" name="score[3.3]" value="4">4 <input type="radio" name="score[3.3]" value="5">5</td><td><textarea name="comments[3.3]" rows="2"></textarea></td></tr>
-                        <tr><td><b>3.4</b> - Existe um plano de limpeza formalizado?</td><td class="score-options"><input type="radio" name="score[3.4]" value="1" required>1 <input type="radio" name="score[3.4]" value="2">2 <input type="radio" name="score[3.4]" value="3">3 <input type="radio" name="score[3.4]" value="4">4 <input type="radio" name="score[3.4]" value="5">5</td><td><textarea name="comments[3.4]" rows="2"></textarea></td></tr>
-                        <tr><td><b>3.5</b> - A frequência de limpeza é adequada?</td><td class="score-options"><input type="radio" name="score[3.5]" value="1" required>1 <input type="radio" name="score[3.5]" value="2">2 <input type="radio" name="score[3.5]" value="3">3 <input type="radio" name="score[3.5]" value="4">4 <input type="radio" name="score[3.5]" value="5">5</td><td><textarea name="comments[3.5]" rows="2"></textarea></td></tr>
-                        <tr><td><b>3.6</b> - Aderência ao plano de limpeza?</td><td class="score-options"><input type="radio" name="score[3.6]" value="1" required>1 <input type="radio" name="score[3.6]" value="2">2 <input type="radio" name="score[3.6]" value="3">3 <input type="radio" name="score[3.6]" value="4">4 <input type="radio" name="score[3.6]" value="5">5</td><td><textarea name="comments[3.6]" rows="2"></textarea></td></tr>
-                        <tr><td><b>3.7</b> - Coletores de resíduos são adequados?</td><td class="score-options"><input type="radio" name="score[3.7]" value="1" required>1 <input type="radio" name="score[3.7]" value="2">2 <input type="radio" name="score[3.7]" value="3">3 <input type="radio" name="score[3.7]" value="4">4 <input type="radio" name="score[3.7]" value="5">5</td><td><textarea name="comments[3.7]" rows="2"></textarea></td></tr>
-                        <tr><td><b>3.8</b> - Coletores de resíduos estão identificados?</td><td class="score-options"><input type="radio" name="score[3.8]" value="1" required>1 <input type="radio" name="score[3.8]" value="2">2 <input type="radio" name="score[3.8]" value="3">3 <input type="radio" name="score[3.8]" value="4">4 <input type="radio" name="score[3.8]" value="5">5</td><td><textarea name="comments[3.8]" rows="2"></textarea></td></tr>
-                        <tr><td><b>3.9</b> - Existe mistura de resíduos?</td><td class="score-options"><input type="radio" name="score[3.9]" value="1" required>1 <input type="radio" name="score[3.9]" value="2">2 <input type="radio" name="score[3.9]" value="3">3 <input type="radio" name="score[3.9]" value="4">4 <input type="radio" name="score[3.9]" value="5">5</td><td><textarea name="comments[3.9]" rows="2"></textarea></td></tr>
-                        <tr><td><b>3.10</b> - Há acúmulo de poeira ou sujeira, incluindo teto e paredes?</td><td class="score-options"><input type="radio" name="score[3.10]" value="1" required>1 <input type="radio" name="score[3.10]" value="2">2 <input type="radio" name="score[3.10]" value="3">3 <input type="radio" name="score[3.10]" value="4">4 <input type="radio" name="score[3.10]" value="5">5</td><td><textarea name="comments[3.10]" rows="2"></textarea></td></tr>
-                </table>
+                        <tr><th>Critério de Avaliação</th><th>Pontuação (1-5)</th><th>Comentários / Plano de Ação e Evidência</th></tr>
+                        <tr><td><b>3.1</b> - Existe sujeira provocada pelas pessoas na área auditada?</td><td class="score-options" data-id="3.1"><input type="radio" name="score[3.1]" value="1" required>1 <input type="radio" name="score[3.1]" value="2">2 <input type="radio" name="score[3.1]" value="3">3 <input type="radio" name="score[3.1]" value="4">4 <input type="radio" name="score[3.1]" value="5">5</td><td><textarea name="comments[3.1]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-3.1"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[3.1]" accept="image/*"></div></td></tr>
+                        <tr><td><b>3.2</b> - Percebe-se fontes de sujeira no local?</td><td class="score-options" data-id="3.2"><input type="radio" name="score[3.2]" value="1" required>1 <input type="radio" name="score[3.2]" value="2">2 <input type="radio" name="score[3.2]" value="3">3 <input type="radio" name="score[3.2]" value="4">4 <input type="radio" name="score[3.2]" value="5">5</td><td><textarea name="comments[3.2]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-3.2"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[3.2]" accept="image/*"></div></td></tr>
+                        <tr><td><b>3.3</b> - Existem riscos à segurança e saúde devido à sujeira?</td><td class="score-options" data-id="3.3"><input type="radio" name="score[3.3]" value="1" required>1 <input type="radio" name="score[3.3]" value="2">2 <input type="radio" name="score[3.3]" value="3">3 <input type="radio" name="score[3.3]" value="4">4 <input type="radio" name="score[3.3]" value="5">5</td><td><textarea name="comments[3.3]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-3.3"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[3.3]" accept="image/*"></div></td></tr>
+                        <tr><td><b>3.4</b> - Existe um plano de limpeza formalizado?</td><td class="score-options" data-id="3.4"><input type="radio" name="score[3.4]" value="1" required>1 <input type="radio" name="score[3.4]" value="2">2 <input type="radio" name="score[3.4]" value="3">3 <input type="radio" name="score[3.4]" value="4">4 <input type="radio" name="score[3.4]" value="5">5</td><td><textarea name="comments[3.4]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-3.4"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[3.4]" accept="image/*"></div></td></tr>
+                        <tr><td><b>3.5</b> - A frequência de limpeza é adequada?</td><td class="score-options" data-id="3.5"><input type="radio" name="score[3.5]" value="1" required>1 <input type="radio" name="score[3.5]" value="2">2 <input type="radio" name="score[3.5]" value="3">3 <input type="radio" name="score[3.5]" value="4">4 <input type="radio" name="score[3.5]" value="5">5</td><td><textarea name="comments[3.5]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-3.5"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[3.5]" accept="image/*"></div></td></tr>
+                        <tr><td><b>3.6</b> - Aderência ao plano de limpeza?</td><td class="score-options" data-id="3.6"><input type="radio" name="score[3.6]" value="1" required>1 <input type="radio" name="score[3.6]" value="2">2 <input type="radio" name="score[3.6]" value="3">3 <input type="radio" name="score[3.6]" value="4">4 <input type="radio" name="score[3.6]" value="5">5</td><td><textarea name="comments[3.6]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-3.6"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[3.6]" accept="image/*"></div></td></tr>
+                        <tr><td><b>3.7</b> - Coletores de resíduos são adequados?</td><td class="score-options" data-id="3.7"><input type="radio" name="score[3.7]" value="1" required>1 <input type="radio" name="score[3.7]" value="2">2 <input type="radio" name="score[3.7]" value="3">3 <input type="radio" name="score[3.7]" value="4">4 <input type="radio" name="score[3.7]" value="5">5</td><td><textarea name="comments[3.7]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-3.7"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[3.7]" accept="image/*"></div></td></tr>
+                        <tr><td><b>3.8</b> - Coletores de resíduos estão identificados?</td><td class="score-options" data-id="3.8"><input type="radio" name="score[3.8]" value="1" required>1 <input type="radio" name="score[3.8]" value="2">2 <input type="radio" name="score[3.8]" value="3">3 <input type="radio" name="score[3.8]" value="4">4 <input type="radio" name="score[3.8]" value="5">5</td><td><textarea name="comments[3.8]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-3.8"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[3.8]" accept="image/*"></div></td></tr>
+                        <tr><td><b>3.9</b> - Existe mistura de resíduos?</td><td class="score-options" data-id="3.9"><input type="radio" name="score[3.9]" value="1" required>1 <input type="radio" name="score[3.9]" value="2">2 <input type="radio" name="score[3.9]" value="3">3 <input type="radio" name="score[3.9]" value="4">4 <input type="radio" name="score[3.9]" value="5">5</td><td><textarea name="comments[3.9]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-3.9"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[3.9]" accept="image/*"></div></td></tr>
+                        <tr><td><b>3.10</b> - Há acúmulo de poeira ou sujeira, incluindo teto e paredes?</td><td class="score-options" data-id="3.10"><input type="radio" name="score[3.10]" value="1" required>1 <input type="radio" name="score[3.10]" value="2">2 <input type="radio" name="score[3.10]" value="3">3 <input type="radio" name="score[3.10]" value="4">4 <input type="radio" name="score[3.10]" value="5">5</td><td><textarea name="comments[3.10]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-3.10"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[3.10]" accept="image/*"></div></td></tr>
+                    </table>
                 </details>
-    
+
                 <details>
                     <summary>4º S - Seiketsu - Senso de Padronização</summary>
                     <table>
-                        <tr><th>Critério de Avaliação</th><th>Pontuação (1-5)</th><th>Comentários / Plano de Ação</th></tr>
-                        <tr><td><b>4.1</b> - Existe padrão para o trabalho a ser executado?</td><td class="score-options"><input type="radio" name="score[4.1]" value="1" required>1 <input type="radio" name="score[4.1]" value="2">2 <input type="radio" name="score[4.1]" value="3">3 <input type="radio" name="score[4.1]" value="4">4 <input type="radio" name="score[4.1]" value="5">5</td><td><textarea name="comments[4.1]" rows="2"></textarea></td></tr>
-                        <tr><td><b>4.2</b> - Existem padrões para manter o local limpo e organizado?</td><td class="score-options"><input type="radio" name="score[4.2]" value="1" required>1 <input type="radio" name="score[4.2]" value="2">2 <input type="radio" name="score[4.2]" value="3">3 <input type="radio" name="score[4.2]" value="4">4 <input type="radio" name="score[4.2]" value="5">5</td><td><textarea name="comments[4.2]" rows="2"></textarea></td></tr>
-                        <tr><td><b>4.3</b> - O trabalho está sendo executado de acordo com o padrão?</td><td class="score-options"><input type="radio" name="score[4.3]" value="1" required>1 <input type="radio" name="score[4.3]" value="2">2 <input type="radio" name="score[4.3]" value="3">3 <input type="radio" name="score[4.3]" value="4">4 <input type="radio" name="score[4.3]" value="5">5</td><td><textarea name="comments[4.3]" rows="2"></textarea></td></tr>
-                        <tr><td><b>4.4</b> - Os padrões estão facilmente disponíveis aos usuários?</td><td class="score-options"><input type="radio" name="score[4.4]" value="1" required>1 <input type="radio" name="score[4.4]" value="2">2 <input type="radio" name="score[4.4]" value="3">3 <input type="radio" name="score[4.4]" value="4">4 <input type="radio" name="score[4.4]" value="5">5</td><td><textarea name="comments[4.4]" rows="2"></textarea></td></tr>
-                        <tr><td><b>4.5</b> - As sinalizações e comunicação visual seguem o padrão?</td><td class="score-options"><input type="radio" name="score[4.5]" value="1" required>1 <input type="radio" name="score[4.5]" value="2">2 <input type="radio" name="score[4.5]" value="3">3 <input type="radio" name="score[4.5]" value="4">4 <input type="radio" name="score[4.5]" value="5">5</td><td><textarea name="comments[4.5]" rows="2"></textarea></td></tr>
-                        <tr><td><b>4.6</b> - Colaboradores estão treinados nos conceitos do 5S?</td><td class="score-options"><input type="radio" name="score[4.6]" value="1" required>1 <input type="radio" name="score[4.6]" value="2">2 <input type="radio" name="score[4.6]" value="3">3 <input type="radio" name="score[4.6]" value="4">4 <input type="radio" name="score[4.6]" value="5">5</td><td><textarea name="comments[4.6]" rows="2"></textarea></td></tr>
-                        <tr><td><b>4.7</b> - Ambiente tem condições apropriadas de limpeza e higiene?</td><td class="score-options"><input type="radio" name="score[4.7]" value="1" required>1 <input type="radio" name="score[4.7]" value="2">2 <input type="radio" name="score[4.7]" value="3">3 <input type="radio" name="score[4.7]" value="4">4 <input type="radio" name="score[4.7]" value="5">5</td><td><textarea name="comments[4.7]" rows="2"></textarea></td></tr>
-                        <tr><td><b>4.8</b> - Todos estão usando EPI’s?</td><td class="score-options"><input type="radio" name="score[4.8]" value="1" required>1 <input type="radio" name="score[4.8]" value="2">2 <input type="radio" name="score[4.8]" value="3">3 <input type="radio" name="score[4.8]" value="4">4 <input type="radio" name="score[4.8]" value="5">5</td><td><textarea name="comments[4.8]" rows="2"></textarea></td></tr>
-                        <tr><td><b>4.9</b> - Colaboradores estão uniformizados e com higiene?</td><td class="score-options"><input type="radio" name="score[4.9]" value="1" required>1 <input type="radio" name="score[4.9]" value="2">2 <input type="radio" name="score[4.9]" value="3">3 <input type="radio" name="score[4.9]" value="4">4 <input type="radio" name="score[4.9]" value="5">5</td><td><textarea name="comments[4.9]" rows="2"></textarea></td></tr>
-                        <tr><td><b>4.10</b> - Os padrões estão atualizados?</td><td class="score-options"><input type="radio" name="score[4.10]" value="1" required>1 <input type="radio" name="score[4.10]" value="2">2 <input type="radio" name="score[4.10]" value="3">3 <input type="radio" name="score[4.10]" value="4">4 <input type="radio" name="score[4.10]" value="5">5</td><td><textarea name="comments[4.10]" rows="2"></textarea></td></tr>
-                </table>
+                        <tr><th>Critério de Avaliação</th><th>Pontuação (1-5)</th><th>Comentários / Plano de Ação e Evidência</th></tr>
+                        <tr><td><b>4.1</b> - Existe padrão para o trabalho a ser executado?</td><td class="score-options" data-id="4.1"><input type="radio" name="score[4.1]" value="1" required>1 <input type="radio" name="score[4.1]" value="2">2 <input type="radio" name="score[4.1]" value="3">3 <input type="radio" name="score[4.1]" value="4">4 <input type="radio" name="score[4.1]" value="5">5</td><td><textarea name="comments[4.1]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-4.1"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[4.1]" accept="image/*"></div></td></tr>
+                        <tr><td><b>4.2</b> - Existem padrões para manter o local limpo e organizado?</td><td class="score-options" data-id="4.2"><input type="radio" name="score[4.2]" value="1" required>1 <input type="radio" name="score[4.2]" value="2">2 <input type="radio" name="score[4.2]" value="3">3 <input type="radio" name="score[4.2]" value="4">4 <input type="radio" name="score[4.2]" value="5">5</td><td><textarea name="comments[4.2]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-4.2"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[4.2]" accept="image/*"></div></td></tr>
+                        <tr><td><b>4.3</b> - O trabalho está sendo executado de acordo com o padrão?</td><td class="score-options" data-id="4.3"><input type="radio" name="score[4.3]" value="1" required>1 <input type="radio" name="score[4.3]" value="2">2 <input type="radio" name="score[4.3]" value="3">3 <input type="radio" name="score[4.3]" value="4">4 <input type="radio" name="score[4.3]" value="5">5</td><td><textarea name="comments[4.3]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-4.3"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[4.3]" accept="image/*"></div></td></tr>
+                        <tr><td><b>4.4</b> - Os padrões estão facilmente disponíveis aos usuários?</td><td class="score-options" data-id="4.4"><input type="radio" name="score[4.4]" value="1" required>1 <input type="radio" name="score[4.4]" value="2">2 <input type="radio" name="score[4.4]" value="3">3 <input type="radio" name="score[4.4]" value="4">4 <input type="radio" name="score[4.4]" value="5">5</td><td><textarea name="comments[4.4]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-4.4"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[4.4]" accept="image/*"></div></td></tr>
+                        <tr><td><b>4.5</b> - As sinalizações e comunicação visual seguem o padrão?</td><td class="score-options" data-id="4.5"><input type="radio" name="score[4.5]" value="1" required>1 <input type="radio" name="score[4.5]" value="2">2 <input type="radio" name="score[4.5]" value="3">3 <input type="radio" name="score[4.5]" value="4">4 <input type="radio" name="score[4.5]" value="5">5</td><td><textarea name="comments[4.5]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-4.5"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[4.5]" accept="image/*"></div></td></tr>
+                        <tr><td><b>4.6</b> - Colaboradores estão treinados nos conceitos do 5S?</td><td class="score-options" data-id="4.6"><input type="radio" name="score[4.6]" value="1" required>1 <input type="radio" name="score[4.6]" value="2">2 <input type="radio" name="score[4.6]" value="3">3 <input type="radio" name="score[4.6]" value="4">4 <input type="radio" name="score[4.6]" value="5">5</td><td><textarea name="comments[4.6]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-4.6"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[4.6]" accept="image/*"></div></td></tr>
+                        <tr><td><b>4.7</b> - Ambiente tem condições apropriadas de limpeza e higiene?</td><td class="score-options" data-id="4.7"><input type="radio" name="score[4.7]" value="1" required>1 <input type="radio" name="score[4.7]" value="2">2 <input type="radio" name="score[4.7]" value="3">3 <input type="radio" name="score[4.7]" value="4">4 <input type="radio" name="score[4.7]" value="5">5</td><td><textarea name="comments[4.7]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-4.7"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[4.7]" accept="image/*"></div></td></tr>
+                        <tr><td><b>4.8</b> - Todos estão usando EPI’s?</td><td class="score-options" data-id="4.8"><input type="radio" name="score[4.8]" value="1" required>1 <input type="radio" name="score[4.8]" value="2">2 <input type="radio" name="score[4.8]" value="3">3 <input type="radio" name="score[4.8]" value="4">4 <input type="radio" name="score[4.8]" value="5">5</td><td><textarea name="comments[4.8]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-4.8"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[4.8]" accept="image/*"></div></td></tr>
+                        <tr><td><b>4.9</b> - Colaboradores estão uniformizados e com higiene?</td><td class="score-options" data-id="4.9"><input type="radio" name="score[4.9]" value="1" required>1 <input type="radio" name="score[4.9]" value="2">2 <input type="radio" name="score[4.9]" value="3">3 <input type="radio" name="score[4.9]" value="4">4 <input type="radio" name="score[4.9]" value="5">5</td><td><textarea name="comments[4.9]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-4.9"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[4.9]" accept="image/*"></div></td></tr>
+                        <tr><td><b>4.10</b> - Os padrões estão atualizados?</td><td class="score-options" data-id="4.10"><input type="radio" name="score[4.10]" value="1" required>1 <input type="radio" name="score[4.10]" value="2">2 <input type="radio" name="score[4.10]" value="3">3 <input type="radio" name="score[4.10]" value="4">4 <input type="radio" name="score[4.10]" value="5">5</td><td><textarea name="comments[4.10]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-4.10"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[4.10]" accept="image/*"></div></td></tr>
+                    </table>
                 </details>
-    
+
                 <details>
                     <summary>5º S - Shitsuke - Senso de Autodisciplina</summary>
                     <table>
-                        <tr><th>Critério de Avaliação</th><th>Pontuação (1-5)</th><th>Comentários / Plano de Ação</th></tr>
-                        <tr><td><b>5.1</b> - Colaboradores sabem explicar os 5S?</td><td class="score-options"><input type="radio" name="score[5.1]" value="1" required>1 <input type="radio" name="score[5.1]" value="2">2 <input type="radio" name="score[5.1]" value="3">3 <input type="radio" name="score[5.1]" value="4">4 <input type="radio" name="score[5.1]" value="5">5</td><td><textarea name="comments[5.1]" rows="2"></textarea></td></tr>
-                        <tr><td><b>5.2</b> - A liderança apoia as práticas do 5S?</td><td class="score-options"><input type="radio" name="score[5.2]" value="1" required>1 <input type="radio" name="score[5.2]" value="2">2 <input type="radio" name="score[5.2]" value="3">3 <input type="radio" name="score[5.2]" value="4">4 <input type="radio" name="score[5.2]" value="5">5</td><td><textarea name="comments[5.2]" rows="2"></textarea></td></tr>
-                        <tr><td><b>5.3</b> - DDS/gerenciamento diário abordam 5S?</td><td class="score-options"><input type="radio" name="score[5.3]" value="1" required>1 <input type="radio" name="score[5.3]" value="2">2 <input type="radio" name="score[5.3]" value="3">3 <input type="radio" name="score[5.3]" value="4">4 <input type="radio" name="score[5.3]" value="5">5</td><td><textarea name="comments[5.3]" rows="2"></textarea></td></tr>
-                        <tr><td><b>5.4</b> - Gestão à vista do setor está atualizada?</td><td class="score-options"><input type="radio" name="score[5.4]" value="1" required>1 <input type="radio" name="score[5.4]" value="2">2 <input type="radio" name="score[5.4]" value="3">3 <input type="radio" name="score[5.4]" value="4">4 <input type="radio" name="score[5.4]" value="5">5</td><td><textarea name="comments[5.4]" rows="2"></textarea></td></tr>
-                        <tr><td><b>5.5</b> - Documentos estão preenchidos no tempo certo?</td><td class="score-options"><input type="radio" name="score[5.5]" value="1" required>1 <input type="radio" name="score[5.5]" value="2">2 <input type="radio" name="score[5.5]" value="3">3 <input type="radio" name="score[5.5]" value="4">4 <input type="radio" name="score[5.5]" value="5">5</td><td><textarea name="comments[5.5]" rows="2"></textarea></td></tr>
-                        <tr><td><b>5.6</b> - Liderança participa das reuniões de GD/DDS?</td><td class="score-options"><input type="radio" name="score[5.6]" value="1" required>1 <input type="radio" name="score[5.6]" value="2">2 <input type="radio" name="score[5.6]" value="3">3 <input type="radio" name="score[5.6]" value="4">4 <input type="radio" name="score[5.6]" value="5">5</td><td><textarea name="comments[5.6]" rows="2"></textarea></td></tr>
-                        <tr><td><b>5.7</b> - Comitê 5S segue cronograma?</td><td class="score-options"><input type="radio" name="score[5.7]" value="1" required>1 <input type="radio" name="score[5.7]" value="2">2 <input type="radio" name="score[5.7]" value="3">3 <input type="radio" name="score[5.7]" value="4">4 <input type="radio" name="score[5.7]" value="5">5</td><td><textarea name="comments[5.7]" rows="2"></textarea></td></tr>
-                        <tr><td><b>5.8</b> - Há prática de checklist 5S?</td><td class="score-options"><input type="radio" name="score[5.8]" value="1" required>1 <input type="radio" name="score[5.8]" value="2">2 <input type="radio" name="score[5.8]" value="3">3 <input type="radio" name="score[5.8]" value="4">4 <input type="radio" name="score[5.8]" value="5">5</td><td><textarea name="comments[5.8]" rows="2"></textarea></td></tr>
-                        <tr><td><b>5.9</b> - Comportamentos estão alinhados às normas?</td><td class="score-options"><input type="radio" name="score[5.9]" value="1" required>1 <input type="radio" name="score[5.9]" value="2">2 <input type="radio" name="score[5.9]" value="3">3 <input type="radio" name="score[5.9]" value="4">4 <input type="radio" name="score[5.9]" value="5">5</td><td><textarea name="comments[5.9]" rows="2"></textarea></td></tr>
-                        <tr><td><b>5.10</b> - Existem divulgações sobre os 5S?</td><td class="score-options"><input type="radio" name="score[5.10]" value="1" required>1 <input type="radio" name="score[5.10]" value="2">2 <input type="radio" name="score[5.10]" value="3">3 <input type="radio" name="score[5.10]" value="4">4 <input type="radio" name="score[5.10]" value="5">5</td><td><textarea name="comments[5.10]" rows="2"></textarea></td></tr>
-                </table>
+                        <tr><th>Critério de Avaliação</th><th>Pontuação (1-5)</th><th>Comentários / Plano de Ação e Evidência</th></tr>
+                        <tr><td><b>5.1</b> - Colaboradores sabem explicar os 5S?</td><td class="score-options" data-id="5.1"><input type="radio" name="score[5.1]" value="1" required>1 <input type="radio" name="score[5.1]" value="2">2 <input type="radio" name="score[5.1]" value="3">3 <input type="radio" name="score[5.1]" value="4">4 <input type="radio" name="score[5.1]" value="5">5</td><td><textarea name="comments[5.1]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-5.1"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[5.1]" accept="image/*"></div></td></tr>
+                        <tr><td><b>5.2</b> - A liderança apoia as práticas do 5S?</td><td class="score-options" data-id="5.2"><input type="radio" name="score[5.2]" value="1" required>1 <input type="radio" name="score[5.2]" value="2">2 <input type="radio" name="score[5.2]" value="3">3 <input type="radio" name="score[5.2]" value="4">4 <input type="radio" name="score[5.2]" value="5">5</td><td><textarea name="comments[5.2]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-5.2"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[5.2]" accept="image/*"></div></td></tr>
+                        <tr><td><b>5.3</b> - DDS/gerenciamento diário abordam 5S?</td><td class="score-options" data-id="5.3"><input type="radio" name="score[5.3]" value="1" required>1 <input type="radio" name="score[5.3]" value="2">2 <input type="radio" name="score[5.3]" value="3">3 <input type="radio" name="score[5.3]" value="4">4 <input type="radio" name="score[5.3]" value="5">5</td><td><textarea name="comments[5.3]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-5.3"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[5.3]" accept="image/*"></div></td></tr>
+                        <tr><td><b>5.4</b> - Gestão à vista do setor está atualizada?</td><td class="score-options" data-id="5.4"><input type="radio" name="score[5.4]" value="1" required>1 <input type="radio" name="score[5.4]" value="2">2 <input type="radio" name="score[5.4]" value="3">3 <input type="radio" name="score[5.4]" value="4">4 <input type="radio" name="score[5.4]" value="5">5</td><td><textarea name="comments[5.4]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-5.4"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[5.4]" accept="image/*"></div></td></tr>
+                        <tr><td><b>5.5</b> - Documentos estão preenchidos no tempo certo?</td><td class="score-options" data-id="5.5"><input type="radio" name="score[5.5]" value="1" required>1 <input type="radio" name="score[5.5]" value="2">2 <input type="radio" name="score[5.5]" value="3">3 <input type="radio" name="score[5.5]" value="4">4 <input type="radio" name="score[5.5]" value="5">5</td><td><textarea name="comments[5.5]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-5.5"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[5.5]" accept="image/*"></div></td></tr>
+                        <tr><td><b>5.6</b> - Liderança participa das reuniões de GD/DDS?</td><td class="score-options" data-id="5.6"><input type="radio" name="score[5.6]" value="1" required>1 <input type="radio" name="score[5.6]" value="2">2 <input type="radio" name="score[5.6]" value="3">3 <input type="radio" name="score[5.6]" value="4">4 <input type="radio" name="score[5.6]" value="5">5</td><td><textarea name="comments[5.6]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-5.6"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[5.6]" accept="image/*"></div></td></tr>
+                        <tr><td><b>5.7</b> - Comitê 5S segue cronograma?</td><td class="score-options" data-id="5.7"><input type="radio" name="score[5.7]" value="1" required>1 <input type="radio" name="score[5.7]" value="2">2 <input type="radio" name="score[5.7]" value="3">3 <input type="radio" name="score[5.7]" value="4">4 <input type="radio" name="score[5.7]" value="5">5</td><td><textarea name="comments[5.7]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-5.7"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[5.7]" accept="image/*"></div></td></tr>
+                        <tr><td><b>5.8</b> - Há prática de checklist 5S?</td><td class="score-options" data-id="5.8"><input type="radio" name="score[5.8]" value="1" required>1 <input type="radio" name="score[5.8]" value="2">2 <input type="radio" name="score[5.8]" value="3">3 <input type="radio" name="score[5.8]" value="4">4 <input type="radio" name="score[5.8]" value="5">5</td><td><textarea name="comments[5.8]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-5.8"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[5.8]" accept="image/*"></div></td></tr>
+                        <tr><td><b>5.9</b> - Comportamentos estão alinhados às normas?</td><td class="score-options" data-id="5.9"><input type="radio" name="score[5.9]" value="1" required>1 <input type="radio" name="score[5.9]" value="2">2 <input type="radio" name="score[5.9]" value="3">3 <input type="radio" name="score[5.9]" value="4">4 <input type="radio" name="score[5.9]" value="5">5</td><td><textarea name="comments[5.9]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-5.9"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[5.9]" accept="image/*"></div></td></tr>
+                        <tr><td><b>5.10</b> - Existem divulgações sobre os 5S?</td><td class="score-options" data-id="5.10"><input type="radio" name="score[5.10]" value="1" required>1 <input type="radio" name="score[5.10]" value="2">2 <input type="radio" name="score[5.10]" value="3">3 <input type="radio" name="score[5.10]" value="4">4 <input type="radio" name="score[5.10]" value="5">5</td><td><textarea name="comments[5.10]" rows="2" placeholder="Descreva a anomalia e o plano de ação..."></textarea><div class="evidence-upload" id="evidence-container-5.10"><label style="font-size: 0.8em; font-weight: normal;">Anexar evidência (obrigatório para nota ≤ 3):</label><input type="file" name="files[5.10]" accept="image/*"></div></td></tr>
+                    </table>
                 </details>
-    
+
                 <fieldset>
                     <legend>Resultado Final</legend>
                     <h2>Score Final: <span id="score-display">0.00</span></h2>
@@ -185,7 +147,7 @@
                 
                 <fieldset>
                     <legend>Observações Gerais</legend>
-                    <textarea id="observacoes_gerais" name="observacoes_gerais" rows="4" placeholder="Digite aqui um resumo da auditoria, pontos fortes gerais e principais preocupações."></textarea>
+                    <textarea id="observacoes_gerais" name="observacoes_gerais" rows="4"></textarea>
                 </fieldset>
     
                 <input id="submit-button" type="submit" value="Finalizar Auditoria S.O.L.">
@@ -195,13 +157,13 @@
 
         <div id="success-message">
             <h2>✔ Auditoria Enviada com Sucesso!</h2>
-            <p>Os dados foram registrados corretamente.</p>
+            <p>Os dados e as evidências foram registrados corretamente.</p>
             <button onclick="window.location.reload()" class="new-audit-button">Iniciar Nova Auditoria</button>
         </div>
     </div>
 
     <script>
-        // Função para popular dinamicamente as áreas com base no setor
+        // Funções populateAreas, calculateScore, e de data permanecem as mesmas
         function populateAreas() {
             const sector = document.getElementById('setor_auditado').value;
             const areaSelect = document.getElementById('area_auditada');
@@ -219,8 +181,6 @@
                 });
             }
         }
-
-        // Função para calcular e atualizar o score em tempo real
         function calculateScore() {
             const scoreInputs = document.querySelectorAll('input[type="radio"]:checked');
             let totalScore = 0;
@@ -232,13 +192,6 @@
             document.getElementById('score-display').textContent = averageScore.toFixed(2);
             document.getElementById('score_final').value = averageScore.toFixed(2);
         }
-
-        // Adiciona um "escutador" para recalcular o score
-        document.querySelectorAll('input[type="radio"]').forEach(radio => {
-            radio.addEventListener('change', calculateScore);
-        });
-
-        // Seta a data atual e bloqueia o campo
         document.addEventListener('DOMContentLoaded', function() {
             const dateInput = document.getElementById('data_auditoria');
             const today = new Date().toISOString().split('T')[0];
@@ -246,32 +199,100 @@
             dateInput.readOnly = true;
         });
 
-        // NOVO SCRIPT PARA LIDAR COM O ENVIO E MENSAGEM DE SUCESSO
+        // Lógica para mostrar/ocultar o campo de evidência e torná-lo obrigatório
+        document.querySelectorAll('input[type="radio"]').forEach(radio => {
+            radio.addEventListener('change', function(event) {
+                calculateScore();
+                const score = parseInt(event.target.value);
+                const name = event.target.name;
+                const id = name.match(/\[(.*?)\]/)[1];
+                const evidenceContainer = document.getElementById('evidence-container-' + id);
+                const fileInput = evidenceContainer.querySelector('input[type="file"]');
+                if (score <= 3) {
+                    evidenceContainer.style.display = 'block';
+                    fileInput.required = true;
+                } else {
+                    evidenceContainer.style.display = 'none';
+                    fileInput.required = false;
+                    fileInput.value = '';
+                }
+            });
+        });
+        
+        // Script de envio avançado (fetch)
         const form = document.getElementById('audit-form');
-        form.addEventListener('submit', function(e) {
-            e.preventDefault(); // Impede o envio padrão do formulário
+        const url = "https://script.google.com/macros/s/AKfycbzfBaxAQx80mg7xNxzKI7NAFNh2E0PK0K8IxjkuAD-gvWWoGNfj2c_hZmGBbNmbWtp7/exec";
 
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
             const submitButton = document.getElementById('submit-button');
-            submitButton.value = 'Enviando...';
+            submitButton.value = 'Enviando... Por favor, aguarde.';
             submitButton.disabled = true;
 
-            const url = "https://script.google.com/macros/s/AKfycbwswEFG1WWMxPvie5qmbDftzDTiguwHUIMfrypPV7HBVgoH86FTnhkF-ht3Mh2Z5VwO/exec";
+            const fileInputs = document.querySelectorAll('input[type="file"]');
+            const promises = [];
+            const auditItems = [];
 
-            fetch(url, {
-                method: 'POST',
-                body: new FormData(form)
-            })
-            .then(response => response.text())
-            .then(data => {
-                console.log('Success:', data);
-                document.getElementById('audit-form-container').style.display = 'none';
-                document.getElementById('success-message').style.display = 'block';
-            })
-            .catch((error) => {
-                console.error('Error:', error);
-                alert('Ocorreu um erro ao enviar a auditoria. Por favor, tente novamente.');
-                submitButton.value = 'Finalizar e Salvar Auditoria SOL';
-                submitButton.disabled = false;
+            document.querySelectorAll('.score-options').forEach(cell => {
+                const id = cell.dataset.id;
+                const scoreInput = document.querySelector(`input[name="score[${id}]"]:checked`);
+                const commentInput = document.querySelector(`textarea[name="comments[${id}]"]`);
+                const fileInput = document.querySelector(`input[name="files[${id}]"]`);
+                const itemData = {
+                    id: id,
+                    score: scoreInput ? scoreInput.value : '0',
+                    comment: commentInput ? commentInput.value : '',
+                    fileName: null,
+                    fileData: null
+                };
+                if (fileInput && fileInput.files.length > 0) {
+                    const file = fileInput.files[0];
+                    const reader = new FileReader();
+                    const promise = new Promise((resolve, reject) => {
+                        reader.onloadend = () => {
+                            itemData.fileName = file.name;
+                            itemData.fileData = reader.result;
+                            resolve();
+                        };
+                        reader.onerror = reject;
+                        reader.readAsDataURL(file);
+                    });
+                    promises.push(promise);
+                }
+                auditItems.push(itemData);
+            });
+
+            Promise.all(promises).then(() => {
+                const formData = {
+                    data_auditoria: document.getElementById('data_auditoria').value,
+                    unidade_auditada: document.getElementById('unidade_auditada').value,
+                    area_auditada: document.getElementById('area_auditada').value,
+                    auditor_lider: document.getElementById('auditor_lider').value,
+                    observacoes_gerais: document.getElementById('observacoes_gerais').value,
+                    score_final: document.getElementById('score_final').value,
+                    items: auditItems
+                };
+                
+                fetch(url, {
+                    method: 'POST',
+                    body: JSON.stringify(formData),
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.result === 'success') {
+                        document.getElementById('audit-form-container').style.display = 'none';
+                        document.getElementById('success-message').style.display = 'block';
+                    } else {
+                        throw new Error(data.message || 'Erro desconhecido no servidor.');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Ocorreu um erro ao enviar a auditoria: ' + error.message);
+                    submitButton.value = 'Finalizar e Salvar Auditoria SOL';
+                    submitButton.disabled = false;
+                });
             });
         });
     </script>
